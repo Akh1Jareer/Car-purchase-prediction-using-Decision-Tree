@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Purchase Predictor</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef2f7;
+    color: #172033;
+}
+
+.container {
+    width: min(760px, 92%);
+    margin: 45px auto;
+}
+
+.hero {
+    background: #172033;
+    color: white;
+    padding: 35px;
+    border-radius: 18px 18px 0 0;
+}
+
+.hero h1 {
+    margin: 0 0 8px;
+    font-size: 31px;
+}
+
+.hero p {
+    margin: 0;
+    opacity: .8;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.08);
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd3df;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.hint {
+    margin-top: 6px;
+    color: #687386;
+    font-size: 13px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 28px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.purchase {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.no-purchase {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.result-title {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.result-subtitle {
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+.accuracy {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f6f7f9;
+    border-radius: 10px;
+    text-align: center;
+    color: #596579;
+}
+
+.error {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff3cd;
+    color: #7a5700;
+    border-radius: 9px;
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="hero">
+        <h1>🚗 Car Purchase Predictor</h1>
+        <p>Decision Tree Classification • Predict whether a customer is likely to purchase a car</p>
+    </div>
+
+    <div class="card">
+
+        <form method="POST">
+
+            <div class="field">
+                <label for="age">Customer Age</label>
+                <input
+                    id="age"
+                    name="age"
+                    type="number"
+                    min="1"
+                    max="120"
+                    step="any"
+                    placeholder="e.g. 35"
+                    value="{{ values.age }}"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="income">Annual Income (₹)</label>
+                <input
+                    id="income"
+                    name="income"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="e.g. 60000"
+                    value="{{ values.income }}"
+                    required
+                >
+                <div class="hint">Enter the annual income used by your dataset.</div>
+            </div>
+
+            <button type="submit">🔍 Predict Car Purchase</button>
+
+        </form>
+
+        {% if prediction is not none %}
+        <div class="result {% if prediction == 1 %}purchase{% else %}no-purchase{% endif %}">
+
+            {% if prediction == 1 %}
+                <div class="result-title">LIKELY TO PURCHASE 🚗✅</div>
+                <div class="result-subtitle">
+                    The customer is likely to purchase a car.
+                </div>
+            {% else %}
+                <div class="result-title">UNLIKELY TO PURCHASE ❌</div>
+                <div class="result-subtitle">
+                    The customer is unlikely to purchase a car.
+                </div>
+            {% endif %}
+
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <div class="accuracy">
+            Decision Tree Model Accuracy:
+            <strong>{{ "%.2f"|format(accuracy * 100) }}%</strong>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>
